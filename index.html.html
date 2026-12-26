@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMERICK DELICE</title>
+
+<style>
+:root {
+ --orange:#f7a10d;
+ --dark:#171717;
+ --light:#f7f7f7;
+ --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--light);color:#222}
+header{
+ background:var(--dark);color:white;padding:20px 6%;
+ display:flex;justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:15px
+}
+.logo{font-size:25px;font-weight:bold;color:var(--orange)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+nav a:hover{color:var(--orange)}
+.hero{
+ min-height:360px;padding:90px 20px;text-align:center;color:white;
+ background:linear-gradient(#0009,#0009),
+ url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400") center/cover
+}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero p{font-size:19px}
+.btn{
+ border:0;background:var(--orange);color:#222;padding:12px 20px;
+ border-radius:7px;cursor:pointer;font-weight:bold
+}
+.btn:hover{background:#e58b00}
+.hero .btn{margin-top:25px}
+.container{max-width:1200px;margin:auto;padding:40px 20px}
+.heading{text-align:center;margin-bottom:28px}
+.heading h2{font-size:30px;color:#b96d00}
+.heading p{color:#666;margin-top:8px}
+.toolbar{
+ display:flex;justify-content:space-between;gap:12px;
+ flex-wrap:wrap;margin-bottom:25px
+}
+input,select,textarea{
+ padding:12px;border:1px solid #ddd;border-radius:7px;
+ font-size:15px;width:100%
+}
+.search{max-width:350px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{
+ padding:10px 15px;border:1px solid var(--orange);
+ border-radius:20px;background:white;cursor:pointer
+}
+.filters button.active,.filters button:hover{
+ background:var(--orange);font-weight:bold
+}
+.menu{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:22px
+}
+.card{
+ background:white;border-radius:12px;overflow:hidden;
+ box-shadow:0 3px 12px #0001;transition:.2s
+}
+.card:hover{transform:translateY(-4px)}
+.card img{width:100%;height:165px;object-fit:cover}
+.card-content{padding:16px}
+.card h3{margin-bottom:8px}
+.card p{color:#666;font-size:14px;min-height:35px}
+.price{color:#c77800;font-size:20px;font-weight:bold;margin:12px 0}
+.card .btn{width:100%}
+.cart{
+ background:white;border-radius:12px;padding:25px;
+ box-shadow:0 3px 12px #0001
+}
+.cart-row{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;padding:14px 0;border-bottom:1px solid #eee
+}
+.quantity{display:flex;align-items:center;gap:8px}
+.quantity button{
+ width:28px;height:28px;border:0;border-radius:5px;
+ background:var(--orange);cursor:pointer
+}
+.remove{background:#dc2626;color:white;border:0;padding:7px;border-radius:5px;cursor:pointer}
+.total{text-align:right;font-size:23px;font-weight:bold;margin-top:20px}
+.form-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:15px
+}
+.full{grid-column:1/-1}
+.form-box{
+ background:white;padding:25px;border-radius:12px;
+ box-shadow:0 3px 12px #0001;max-width:750px;margin:auto
+}
+.form-box label{display:block;font-weight:bold;margin:10px 0 6px}
+.form-box button{width:100%;margin-top:20px}
+.admin{
+ background:#202020;color:white;border-radius:12px;
+ padding:25px;margin-top:30px
+}
+.admin h3{color:var(--orange);margin-bottom:15px}
+.order{
+ background:#333;padding:15px;border-radius:8px;margin:10px 0;
+ overflow-wrap:anywhere
+}
+footer{background:#171717;color:white;text-align:center;padding:35px 15px}
+footer span{color:var(--orange)}
+@media(max-width:650px){
+ header{justify-content:center;text-align:center}
+ .hero h1{font-size:30px}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .search{max-width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🍽 EMERICK DELICE</div>
+ <nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#menu">Menu</a>
+  <a href="#panier">Panier 🛒</a>
+  <a href="#commande">Commander</a>
+  <a href="#admin">Admin</a>
+ </nav>
+</header>
+
+<section class="hero" id="accueil">
+ <h1>Bienvenue chez EMERICK DELICE</h1>
+ <p>La meilleure expérience culinaire à votre portée !</p>
+ <button class="btn" onclick="location.href='#menu'">Découvrir nos menus</button>
+</section>
+
+<section class="container" id="menu">
+ <div class="heading">
+  <h2>Notre Menu</h2>
+  <p>Découvrez nos spécialités et faites-vous plaisir.</p>
+ </div>
+
+ <div class="toolbar">
+  <input class="search" id="search" placeholder="🔍 Rechercher un plat..." oninput="afficherMenu()">
+  <div class="filters" id="filters"></div>
+ </div>
+
+ <div class="menu" id="produits"></div>
+</section>
+
+<section class="container" id="panier">
+ <div class="heading">
+  <h2>🛒 Mon panier</h2>
+  <p>Vérifiez votre commande avant de confirmer.</p>
+ </div>
+ <div class="cart">
+  <div id="articles">Votre panier est vide.</div>
+  <div class="total">Total : <span id="total">0</span> FCFA</div>
+  <button class="btn" onclick="location.href='#commande'">Passer la commande</button>
+ </div>
+</section>
+
+<section class="container" id="commande">
+ <div class="heading">
+  <h2>Informations de livraison</h2>
+  <p>Renseignez vos coordonnées pour commander.</p>
+ </div>
+
+ <form class="form-box" onsubmit="commander(event)">
+  <div class="form-grid">
+   <div>
+    <label>Nom complet</label>
+    <input id="nom" required placeholder="Votre nom">
+   </div>
+   <div>
+    <label>Téléphone</label>
+    <input id="telephone" type="tel" required placeholder="6XXXXXXXX">
+   </div>
+   <div class="full">
+    <label>Adresse de livraison</label>
+    <input id="adresse" required placeholder="Quartier, ville, lieu précis">
+   </div>
+   <div>
+    <label>Mode de réception</label>
+    <select id="livraison">
+     <option value="Livraison à domicile">Livraison à domicile</option>
+     <option value="Retrait au restaurant">Retrait au restaurant</option>
+    </select>
+   </div>
+   <div>
+    <label>Mode de paiement</label>
+    <select id="paiement">
+     <option>À la livraison</option>
+     <option>Orange Money (à confirmer)</option>
+     <option>MTN Mobile Money (à confirmer)</option>
+    </select>
+   </div>
+   <div class="full">
+    <label>Instructions supplémentaires</label>
+    <textarea id="note" rows="3" placeholder="Exemple : sans piment..."></textarea>
+   </div>
+  </div>
+  <button class="btn" type="submit">CONFIRMER MA COMMANDE</button>
+ </form>
+</section>
+
+<section class="container" id="admin">
+ <div class="heading">
+  <h2>Espace administrateur</h2>
+  <p>Consulter les commandes enregistrées sur cet appareil.</p>
+ </div>
+ <div class="form-box">
+  <label>Code administrateur</label>
+  <input type="password" id="codeAdmin" placeholder="Entrer le code">
+  <button class="btn" onclick="ouvrirAdmin()">Accéder aux commandes</button>
+  <div id="espaceAdmin" class="admin" hidden>
+   <h3>📋 Commandes reçues</h3>
+   <div id="commandes"></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <h2><span>EMERICK delice</span></h2>
+ <p>Le goût du bonheur dans chaque assiette.</p>
+ <p>© 2026 EMERICK delice - Tous droits réservés.</p>
+</footer>
+
+<script>
+
+const categories = [
+ 
+ "Tous","Entrées","Plats camerounais","Grillades",
+ "Fast-food","Pizzas","Desserts","Boissons",
+ "Cocktails Tequila","Cocktails Vodka","Autres cocktails",
+ "Sans alcool","Milkshakes"
+];
+
+const produits = [
+ {id:1,n:"Salade composée",c:"Entrées",p:2000,d:"Légumes frais et sauce maison",i:"photo-1512621776951-a57141f2eefd"},
+ {id:2,n:"Salade avocat",c:"Entrées",p:2500,d:"Avocat frais et légumes",i:"photo-1512621776951-a57141f2eefd"},
+ {id:3,n:"Nems",c:"Entrées",p:1500,d:"Délicieux nems croustillants",i:"photo-1544025162-d76694265947"},
+ {id:4,n:"Beignets",c:"Entrées",p:1000,d:"Beignets faits maison",i:"photo-1601050690597-df0568f70950"},
+ {id:5,n:"Ndolé au bœuf",c:"Plats camerounais",p:5500,d:"Ndolé traditionnel accompagné",i:"photo-1547592180-85f173990554"},
+ {id:6,n:"Ndolé aux crevettes",c:"Plats camerounais",p:6500,d:"Spécialité aux crevettes",i:"photo-1547592180-85f173990554"},
+ {id:7,n:"Eru et waterfufu",c:"Plats camerounais",p:4500,d:"Saveur traditionnelle",i:"photo-1547592180-85f173990554"},
+ {id:8,n:"Koki",c:"Plats camerounais",p:5000,d:"Koki traditionnel camerounais",i:"photo-1547592180-85f173990554"},
+ {id:10,n:"Riz sauté",c:"Plats camerounais",p:2500,d:"Riz sauté aux légumes",i:"photo-1512058564366-18510be2db19"},
+ {id:11,n:"Poisson braisé",c:"Grillades",p:5000,d:"Poisson grillé et accompagnement",i:"photo-1519708227418-c8fd9a32b7a2"},
+ {id:12,n:"Poulet braisé",c:"Grillades",p:5000,d:"Poulet grillé à la braise",i:"photo-1532550907401-a500c9a57435"},
+ {id:13,n:"Côtes de porc",c:"Grillades",p:7500,d:"Grillades et épices",i:"photo-1544025162-d76694265947"},
+ {id:14,n:"Brochettes",c:"Grillades",p:2500,d:"Brochettes de viande",i:"photo-1529692236671-f1f6cf9683ba"},
+ {id:15,n:"Hamburger classique",c:"Fast-food",p:2500,d:"Viande, fromage et salade",i:"photo-1568901346375-23c9450c58cd"},
+ {id:16,n:"Cheeseburger",c:"Fast-food",p:3000,d:"Burger double fromage",i:"photo-1568901346375-23c9450c58cd"},
+ {id:17,n:"Sandwich poulet",c:"Fast-food",p:2500,d:"Poulet et crudités",i:"photo-1528735602780-2552fd46c7af"},
+ {id:18,n:"Frites",c:"Fast-food",p:1000,d:"Frites croustillantes",i:"photo-1573080496219-bb080dd4f877"},
+ {id:19,n:"Pizza Margherita",c:"Pizzas",p:4000,d:"Tomate, fromage et basilic",i:"photo-1513104890138-7c749659a591"},
+ {id:20,n:"Pizza Royale",c:"Pizzas",p:5500,d:"Une pizza richement garnie",i:"photo-1513104890138-7c749659a591"},
+ {id:21,n:"Pizza Poulet",c:"Pizzas",p:5000,d:"Poulet et fromage",i:"photo-1513104890138-7c749659a591"},
+ {id:22,n:"Gâteau au chocolat",c:"Desserts",p:8000,d:"Gâteau gourmand",i:"photo-1578985545062-69928b1d9587"},
+ {id:23,n:"Crêpes",c:"Desserts",p:1500,d:"Crêpes sucrées",i:"photo-1519676867240-f03562e64548"},
+ {id:24,n:"Salade de fruits",c:"Desserts",p:1800,d:"Mélange de fruits frais",i:"photo-1490474418585-ba9bad8fd0ea"},
+ {id:25,n:"Eau minérale",c:"Boissons",p:1000,d:"Bouteille d'eau",i:"photo-1564419320461-6870880221ad"},
+ {id:26,n:"Coca-Cola",c:"Boissons",p:1000,d:"Boisson gazeuse",i:"photo-1629203851122-3726ecdf080e"},
+ {id:27,n:"Fanta",c:"Boissons",p:1000,d:"Boisson à l'orange",i:"photo-1624517452488-04869289c4ca"},
+ {id:28,n:"Jus d'orange",c:"Boissons",p:1000,d:"Jus d'orange frais",i:"photo-1600271886742-f049cd451bba"},
+ {id:29,n:"Jus d'ananas",c:"Boissons",p:1000,d:"Jus naturel d'ananas",i:"photo-1622597467836-f3285f2131b8"},
+ {id:30,n:"Smoothie",c:"Boissons",p:2000,d:"Mélange de fruits frais",i:"photo-1505252585461-04db1eb84625"}, 
+ {id:31,n:"Tequila Sunrise",c:"Cocktails Tequila",p:4000,d:"Tequila, jus d'orange et grenadine",i:"photo-1536935338788-846bb9981813"},
+ {id:32,n:"Margarita",c:"Cocktails Tequila",p:4500,d:"Tequila, citron vert et triple sec",i:"photo-1551538827-9c037cb4f32a"},
+ {id:33,n:"Tequila Paloma",c:"Cocktails Tequila",p:4500,d:"Tequila, pamplemousse et citron vert",i:"photo-1514362545857-3bc16c4c7d1b"},
+ {id:34,n:"Tequila Shot",c:"Cocktails Tequila",p:2500,d:"Shot de tequila avec sel et citron",i:"photo-1536935338788-846bb9981813"},
+ {id:35,n:"Vodka Orange",c:"Cocktails Vodka",p:3500,d:"Vodka et jus d'orange frais",i:"photo-1514362545857-3bc16c4c7d1b"},
+ {id:36,n:"Cosmopolitan",c:"Cocktails Vodka",p:4500,d:"Vodka, cranberry et citron vert",i:"photo-1551538827-9c037cb4f32a"},
+ {id:37,n:"Moscow Mule",c:"Cocktails Vodka",p:4500,d:"Vodka, ginger beer et citron vert",i:"photo-1514362545857-3bc16c4c7d1b"},
+ {id:38,n:"Vodka Ananas",c:"Cocktails Vodka",p:4000,d:"Vodka et jus d'ananas",i:"photo-1536935338788-846bb9981813"},
+ {id:39,n:"Milkshake Vanille",c:"Milkshakes",p:2500,d:"Onctueux milkshake à la vanille",i:"photo-1572490122747-3968b75cc699"},
+ {id:40,n:"Milkshake Chocolat",c:"Milkshakes",p:2500,d:"Milkshake gourmand au chocolat",i:"photo-1572490122747-3968b75cc699"},
+ {id:41,n:"Milkshake Fraise",c:"Milkshakes",p:2500,d:"Milkshake frais à la fraise",i:"photo-1577805947697-89e18249d767"},
+ {id:42,n:"Milkshake Banane",c:"Milkshakes",p:2500,d:"Milkshake crémeux à la banane",i:"photo-1577805947697-89e18249d767"},
+  // Plats traditionnels camerounais
+ {id:43,n:"Taro sauce jaune",c:"Plats camerounais",p:5000,d:"Taro pilé et sauce jaune traditionnelle",i:"photo-1547592180-85f173990554"},
+ {id:44,n:"Ndolé au poisson fumé",c:"Plats camerounais",p:5500,d:"Ndolé accompagné de poisson fumé",i:"photo-1547592180-85f173990554"},
+ {id:45,n:"Eru au bœuf",c:"Plats camerounais",p:5000,d:"Eru, viande de bœuf et waterfufu",i:"photo-1547592180-85f173990554"},
+ {id:46,n:"Okok",c:"Plats camerounais",p:4500,d:"Okok traditionnel aux feuilles de gnetum",i:"photo-1547592180-85f173990554"},
+ {id:47,n:"Kondré",c:"Plats camerounais",p:5500,d:"Plantains verts mijotés avec de la viande",i:"photo-1547592180-85f173990554"},
+ {id:48,n:"Mbongo tchobi",c:"Plats camerounais",p:6000,d:"Poisson ou viande en sauce noire épicée",i:"photo-1547592180-85f173990554"},
+ {id:49,n:"Sauce arachide et bâton de manioc",c:"Plats camerounais",p:4000,d:"Sauce d'arachide avec bâton de manioc",i:"photo-1547592180-85f173990554"},
+ {id:50,n:"Bobolo et poisson",c:"Plats camerounais",p:4500,d:"Bobolo accompagné de poisson",i:"photo-1519708227418-c8fd9a32b7a2"},
+ {id:51,n:"Sanga",c:"Plats camerounais",p:3500,d:"Maïs frais et feuilles de manioc",i:"photo-1547592180-85f173990554"},
+ {id:52,n:"Plantain braisé et poisson",c:"Plats camerounais",p:4500,d:"Plantain braisé avec poisson et piment",i:"photo-1519708227418-c8fd9a32b7a2"},
+ {id:53,n:"Soupe de pépé (poulet ou poisson)",c:"Plats camerounais",p:5500,d:"Soupe épicée camerounaise",i:"photo-1547592180-85f173990554"},
+ // Autres cocktails
+ {id:54,n:"Mojito",c:"Autres cocktails",p:4000,d:"Rhum, menthe fraîche, citron vert et eau gazeuse",i:"photo-1551538827-9c037cb4f32a"},
+ {id:55,n:"Piña Colada",c:"Autres cocktails",p:4500,d:"Rhum, ananas et lait de coco",i:"photo-1536935338788-846bb9981813"},
+ {id:56,n:"Caipirinha",c:"Autres cocktails",p:4000,d:"Cachaça, citron vert et sucre",i:"photo-1514362545857-3bc16c4c7d1b"},
+ {id:57,n:"Daiquiri",c:"Autres cocktails",p:4000,d:"Rhum, citron vert et sucre",i:"photo-1551538827-9c037cb4f32a"},
+ {id:58,n:"Long Island Iced Tea",c:"Autres cocktails",p:5500,d:"Mélange de plusieurs alcools et cola",i:"photo-1514362545857-3bc16c4c7d1b"},
+ // Sans alcool
+ {id:59,n:"Mojito sans alcool",c:"Sans alcool",p:2500,d:"Menthe, citron vert et eau gazeuse",i:"photo-1551538827-9c037cb4f32a"},
+ {id:60,n:"Virgin Piña Colada",c:"Sans alcool",p:3000,d:"Ananas et lait de coco, sans alcool",i:"photo-1536935338788-846bb9981813"},
+ {id:61,n:"Cocktail de fruits",c:"Sans alcool",p:2500,d:"Mélange de jus de fruits frais",i:"photo-1514362545857-3bc16c4c7d1b"}
+];
+
+let panier = [];
+let categorieActive = "Tous";
+
+function fcfa(n){
+ return n.toLocaleString("fr-FR")+" FCFA";
+}
+
+function creerFiltres(){
+ document.getElementById("filters").innerHTML =
+ categories.map(c=>`
+ <button class="${c===categorieActive?'active':''}"
+ onclick="choisirCategorie('${c}')">${c}</button>
+ `).join("");
+}
+
+function choisirCategorie(c){
+ categorieActive=c;
+ creerFiltres();
+ afficherMenu();
+}
+
+function afficherMenu(){
+ let recherche=document.getElementById("search").value.toLowerCase();
+ let liste=produits.filter(p=>
+ (categorieActive==="Tous"||p.c===categorieActive)&&
+ (p.n.toLowerCase().includes(recherche)||p.d.toLowerCase().includes(recherche))
+ );
+
+ document.getElementById("produits").innerHTML=liste.map(p=>`
+ <div class="card">
+ <img src="https://images.unsplash.com/${p.i}?auto=format&fit=crop&w=600&q=80"
+ alt="${p.n}" loading="lazy">
+ <div class="card-content">
+ <h3>${p.n}</h3>
+ <p>${p.d}</p>
+ <div class="price">${fcfa(p.p)}</div>
+ <button class="btn" onclick="ajouter(${p.id})">Ajouter au panier +</button>
+ </div>
+ </div>
+ `).join("")||"<p>Aucun produit trouvé.</p>";
+}
+
+function ajouter(id){
+ let p=produits.find(x=>x.id===id);
+ let existant=panier.find(x=>x.id===id);
+ if(existant)existant.q++;
+ else panier.push({...p,q:1});
+ afficherPanier();
+}
+
+function changerQuantite(id,variation){
+ let p=panier.find(x=>x.id===id);
+ if(!p)return;
+ p.q+=variation;
+ if(p.q<=0)panier=panier.filter(x=>x.id!==id);
+ afficherPanier();
+}
+
+function retirer(id){
+ panier=panier.filter(x=>x.id!==id);
+ afficherPanier();
+}
+
+function afficherPanier(){
+ let zone=document.getElementById("articles");
+ let total=0;
+
+ if(!panier.length){
+ zone.innerHTML="Votre panier est vide.";
+ }else{
+ zone.innerHTML=panier.map(p=>{
+ let st=p.p*p.q;
+ total+=st;
+ return `
+ <div class="cart-row">
+ <div><b>${p.n}</b><br>${fcfa(p.p)} × ${p.q}</div>
+ <div class="quantity">
+ <button onclick="changerQuantite(${p.id},-1)">−</button>
+ ${p.q}
+ <button onclick="changerQuantite(${p.id},1)">+</button>
+ <button class="remove" onclick="retirer(${p.id})">X</button>
+ </div>
+ <b>${fcfa(st)}</b>
+ </div>`;
+ }).join("");
+ }
+ document.getElementById("total").textContent=fcfa(total);
+}
+
+function commander(e){
+ e.preventDefault();
+ if(!panier.length){
+ alert("Ajoutez d'abord des produits au panier.");
+ return;
+ }
+
+ let nom=document.getElementById("nom").value.trim();
+ let tel=document.getElementById("telephone").value.trim();
+ let adresse=document.getElementById("adresse").value.trim();
+ let livraison=document.getElementById("livraison").value;
+ let paiement=document.getElementById("paiement").value;
+ let note=document.getElementById("note").value;
+
+ let total=panier.reduce((s,p)=>s+p.p*p.q,0);
+
+ let commande={
+ numero:"CMD-"+Date.now(),
+ date:new Date().toLocaleString("fr-FR"),
+ nom,tel,adresse,livraison,paiement,note,
+ articles:panier.map(p=>({nom:p.n,quantite:p.q,prix:p.p})),
+ total:total
+ };
+
+ let commandes=JSON.parse(localStorage.getItem("commandes")||"[]");
+ commandes.push(commande);
+ localStorage.setItem("commandes",JSON.stringify(commandes));
+
+ let message=`Bonjour Délice Restaurant !%0A`;
+ message+=`Commande : ${commande.numero}%0A`;
+ message+=`Client : ${encodeURIComponent(nom)}%0A`;
+ message+=`Téléphone : ${encodeURIComponent(tel)}%0A`;
+ message+=`Adresse : ${encodeURIComponent(adresse)}%0A`;
+ message+=`Réception : ${encodeURIComponent(livraison)}%0A`;
+ message+=`Paiement : ${encodeURIComponent(paiement)}%0A%0A`;
+ message+=`ARTICLES :%0A`;
+
+ commande.articles.forEach(p=>{
+ message+=`${encodeURIComponent(p.nom)} x ${p.quantite} = ${p.prix*p.quantite} FCFA%0A`;
+ });
+ message+=`%0ATOTAL : ${total} FCFA%0A`;
+ message+=`Instructions : ${encodeURIComponent(note)}`;
+
+ 
+ let numeroRestaurant="237641149221";
+
+ alert("Commande enregistrée sur cet appareil. WhatsApp va s'ouvrir pour transmettre la commande.");
+
+ window.open("https://wa.me/"+numeroRestaurant+"?text="+message,"_blank");
+
+ panier=[];
+ afficherPanier();
+ e.target.reset();
+}
+
+function ouvrirAdmin(){
+ let code=document.getElementById("codeAdmin").value;
+ // Code de démonstration uniquement
+ if(code!=="1234"){
+ alert("Code incorrect !");
+ return;
+ }
+
+ document.getElementById("espaceAdmin").hidden=false;
+ let commandes=JSON.parse(localStorage.getItem("commandes")||"[]");
+ let zone=document.getElementById("commandes");
+
+ if(!commandes.length){
+ zone.innerHTML="Aucune commande enregistrée.";
+ return;
+ }
+
+ zone.innerHTML=commandes.slice().reverse().map(c=>`
+ <div class="order">
+ <h4>${c.numero}</h4>
+ <p>${c.date}</p>
+ <p>Client : ${c.nom}</p>
+ <p>Téléphone : ${c.tel}</p>
+ <p>Adresse : ${c.adresse}</p>
+ <p>Réception : ${c.livraison}</p>
+ <p>Paiement : ${c.paiement}</p>
+ <p>Articles : ${c.articles.map(p=>p.nom+" x "+p.quantite).join(", ")}</p>
+ <p><b>Total : ${fcfa(c.total)}</b></p>
+ <p>Note : ${c.note||"Aucune"}</p>
+ </div>
+ `).join("");
+}
+
+creerFiltres();
+afficherMenu();
+afficherPanier();
+
+</script>
+</body>
+</html>
